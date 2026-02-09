@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For Aliza ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #ff758c, #ff7eb3);
+            font-family: Arial, sans-serif;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        .container {
+            margin-top: 15%;
+        }
+
+        h1 { font-size: 40px; }
+        h2 { font-size: 30px; }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 10px;
+            transition: 0.3s;
+        }
+
+        .yes-btn {
+            background: white;
+            color: #ff4b7d;
+        }
+
+        .no-btn {
+            background: #ff4b7d;
+            color: white;
+            position: absolute;
+        }
+
+        .heart {
+            position: fixed;
+            font-size: 25px;
+            animation: float 4s linear infinite;
+        }
+
+        @keyframes float {
+            from { transform: translateY(100vh); opacity: 1; }
+            to { transform: translateY(-10vh); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+</audio>
+
+<div class="container" id="content">
+    <h1 id="typeText"></h1>
+    <button class="yes-btn" onclick="nextStep1()">Continue 💌</button>
+</div>
+
+<script>
+
+// Typewriter Effect
+const text = "Hi Aliza 👋 I want to ask you something special...";
+let i = 0;
+function typeWriter() {
+    if (i < text.length) {
+        document.getElementById("typeText").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 50);
+    }
+}
+typeWriter();
+
+function nextStep1() {
+    document.getElementById("bgMusic").play();
+
+    document.getElementById("content").innerHTML = `
+        <p>I promise it's something sweet... 🌸</p>
+        <p>Are you sure you still want to answer? 😌</p>
+        <button class="yes-btn" onclick="finalQuestion()">Yes ❤️</button>
+    `;
+}
+
+function finalQuestion() {
+    document.getElementById("content").innerHTML = `
+        <h1>Will You Be My Valentine Forever ♾️</h1>
+        <h2>Aliza 💖</h2>
+        <button class="yes-btn" onclick="celebrate()">Yes 😍</button>
+        <button class="no-btn" id="noBtn">No 🙈</button>
+    `;
+
+    moveNoButton();
+}
+
+function moveNoButton() {
+    const noBtn = document.getElementById("noBtn");
+    noBtn.addEventListener("mouseover", function() {
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 50);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    });
+}
+
+function celebrate() {
+    document.getElementById("content").innerHTML = `
+        <h1>She Said YESSS 😍💖</h1>
+        <h2>Aliza & Anas ♾️</h2>
+        <p>This is just the beginning of something beautiful 💕</p>
+    `;
+
+    for (let i = 0; i < 40; i++) {
+        let heart = document.createElement("div");
+        heart.innerHTML = "❤️";
+        heart.className = "heart";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(heart);
+    }
+}
+
+</script>
+
+</body>
+</html>
